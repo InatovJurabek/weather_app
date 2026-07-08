@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather App</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+
+  <body>
+    <!-- Header  -->
+    <header class="header">
+      <div class="container">
+        <div class="navbar">
+          <h1>Weather</h1>
+          <div class="search-box">
+            <input
+              class="searchInput"
+              id="cityInput"
+              type="text"
+              placeholder="Search city..."
+            />
+            <button id="searchBtn">Search</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <main>
+        <!-- LEFT SIDE -->
+        <div class="current-weather-section">
+          <div class="today-temperature">
+            <h1 id="main-temperature">--℃</h1>
+          </div>
+          <div class="city">
+            <h2 id="city-section">City</h2>
+          </div>
+          <div class="content-weater">
+            <p id="date-section">Date.</p>
+            <p id="time-section">Time.</p>
+            <p id="wind-speed">--</p>
+            <p id="humidity">--%</p>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="sidebar">
+          <div class="current-weather">
+            <div class="today-weather">
+              <div class="hourly-weather">
+                <div class="hourly-container" id="hourlyContainer">
+                  <div class="hour-item">
+                    <p class="time-1">06:00</p>
+                    <i id="hourIcon-1" data-lucide="cloud-lightning"></i>
+                    <h4 id="temp-1">--℃</h4>
+                  </div>
+                  <div class="hour-item">
+                    <p class="time-2">09:00</p>
+                    <i id="hourIcon-2" data-lucide="cloud-rain"></i>
+                    <h4 id="temp-2">--℃</h4>
+                  </div>
+                  <div class="hour-item">
+                    <p class="time-3">12:00</p>
+                    <i id="hourIcon-3" data-lucide="cloud-lightning"></i>
+                    <h4 id="temp-3">--℃</h4>
+                  </div>
+                  <div class="hour-item">
+                    <p class="time-4">15:00</p>
+                    <i id="hourIcon-4" data-lucide="cloud-rain"></i>
+                    <h4 id="temp-4">--℃</h4>
+                  </div>
+                  <div class="hour-item">
+                    <p class="time-5">18:00</p>
+                    <i id="hourIcon-5" data-lucide="cloud"></i>
+                    <h4 id="temp-5">--℃</h4>
+                  </div>
+                  <div class="hour-item">
+                    <p class="time-6">21:00</p>
+                    <i id="hourIcon-6" data-lucide="cloud"></i>
+                    <h4 id="temp-6">--℃</h4>
+                  </div>
+                  <div class="hour-item">
+                    <p class="time-7">00:00</p>
+                    <i id="hourIcon-7" data-lucide="cloud"></i>
+                    <h4 id="temp-7">--℃</h4>
+                  </div>
+                  <div class="hour-item">
+                    <p class="time-8">03:00</p>
+                    <i id="hourIcon-8" data-lucide="cloud"></i>
+                    <h4 id="temp-8">--℃</h4>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="forecast">
+            <h2>Forecast</h2>
+            <div class="forecast-container">
+              <div class="forecast-item">
+                <span id="nextDay-1"> --Day </span>
+                <i id="tempIcon-1" data-lucide="cloud-lightning"></i>
+                <span id="minTemperature-1"> --°C </span>
+                <div class="temp-line">
+                  <div class="progress"></div>
+                </div>
+                <span id="maxTemperature-1"> --°C </span>
+              </div>
+              <div class="forecast-item">
+                <span id="nextDay-2"> --Day </span>
+                <i id="tempIcon-2" data-lucide="cloud-fog"></i>
+                <span id="minTemperature-2"> --°C </span>
+                <div class="temp-line">
+                  <div class="progress"></div>
+                </div>
+                <span id="maxTemperature-2"> --°C </span>
+              </div>
+              <div class="forecast-item">
+                <span id="nextDay-3"> --Day </span>
+                <i id="tempIcon-3" data-lucide="cloud-fog"></i>
+                <span id="minTemperature-3"> --°C </span>
+                <div class="temp-line">
+                  <div class="progress"></div>
+                </div>
+                <span id="maxTemperature-3"> --°C </span>
+              </div>
+              <div class="forecast-item">
+                <span id="nextDay-4"> --Day </span>
+                <i id="tempIcon-4" data-lucide="cloud-fog"></i>
+                <span id="minTemperature-4"> --°C </span>
+                <div class="temp-line">
+                  <div class="progress"></div>
+                </div>
+                <span id="maxTemperature-4"> --°C </span>
+              </div>
+              <div class="forecast-item">
+                <span id="nextDay-5"> --Day </span>
+                <i id="tempIcon-5" data-lucide="cloud"></i>
+                <span id="minTemperature-5"> --°C </span>
+                <div class="temp-line">
+                  <div class="progress"></div>
+                </div>
+                <span id="maxTemperature-5"> --°C </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="./js/main.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,313 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+    url("https://images.unsplash.com/photo-1515694346937-94d85e41e6f0");
+  background-size: cover;
+  background-position: center;
+  color: white;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+  padding: 30px;
+  padding-bottom: 15px;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+.header.scrolled {
+  backdrop-filter: blur(5px);
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  border-bottom-left-radius: 15px;
+  border-bottom-right-radius: 15px;
+}
+/* NAVBAR */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar h1 {
+  font-size: 40px;
+}
+
+.search-box {
+  display: flex;
+  gap: 10px;
+}
+
+.search-box input {
+  padding: 14px 20px;
+  width: 250px;
+  border-radius: 15px;
+  border: none;
+  outline: none;
+}
+
+.searchInput {
+  border: 2px solid transparent;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.searchInput:focus {
+  border-color: #4f8cff;
+  box-shadow: 0 0 10px rgba(79, 140, 255, 0.7);
+}
+
+#searchBtn {
+  transition: all 0.2s ease;
+}
+
+#searchBtn:hover {
+  transform: scale(1.05);
+}
+
+#searchBtn:active {
+  transform: scale(0.95);
+}
+
+button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #00bcd4;
+}
+
+/* MAIN LAYOUT */
+
+main {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+
+  margin-top: 10px;
+}
+
+/* LEFT CITY */
+
+.current-weather-section {
+  width: 350px;
+  margin-bottom: 20px;
+}
+
+.today-temperature h1 {
+  font-size: 90px;
+  font-weight: 700;
+}
+
+.city h2 {
+  font-size: 45px;
+  margin: 10px 0;
+}
+
+.content-weater {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 18px;
+}
+
+/* RIGHT SIDE */
+
+.sidebar {
+  width: 60%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: flex-end;
+
+  margin-top: 5px;
+}
+
+.current-weather,
+.forecast {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 30px;
+  border-radius: 25px;
+  backdrop-filter: blur(12px);
+  overflow: hidden;
+}
+
+.today-weather {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.hourly-weather {
+  flex: 1;
+  overflow: hidden;
+}
+
+.main-weather {
+  min-width: 140px;
+}
+
+.main-weather h1 {
+  font-size: 50px;
+  margin-top: 15px;
+}
+
+.hourly-container {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.hourly-container::-webkit-scrollbar {
+  display: none;
+}
+
+.hour-item {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 65px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.hour-item svg {
+  width: 26px;
+  height: 26px;
+}
+
+.hour-item.active p {
+  color: #00ffb7;
+}
+
+.hour-item.active svg {
+  color: #00ffb7;
+}
+
+.hour-item.active h4 {
+  color: #00ffb7;
+  font-weight: 700;
+}
+
+/* FORECAST */
+
+.forecast h2 {
+  font-size: 30px;
+  margin-bottom: 25px;
+}
+
+.forecast-container {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.forecast-item {
+  display: grid;
+  grid-template-columns: 100px 50px 70px 1fr 70px;
+  align-items: center;
+  gap: 20px;
+  font-size: 20px;
+}
+
+.forecast-item svg {
+  width: 35px;
+  height: 35px;
+}
+
+.temp-line {
+  height: 5px;
+  background: white;
+  border-radius: 10px;
+}
+
+.progress {
+  width: 70%;
+  height: 100%;
+  background: #00bcd4;
+  border-radius: 10px;
+}
+
+@media (max-width: 992px) {
+  .sidebar {
+    width: 100%;
+  }
+
+  main {
+    flex-direction: column;
+    height: auto;
+    gap: 30px;
+  }
+
+  .current-weather-section {
+    width: 100%;
+  }
+
+  .navbar {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+
+  .search-box input {
+    width: 100%;
+  }
+}
+
+@media (max-width: 992px) {
+  .sidebar {
+    width: 100%;
+  }
+
+  main {
+    flex-direction: column;
+    height: auto;
+    gap: 30px;
+  }
+
+  .current-weather-section {
+    width: 100%;
+  }
+
+  .navbar {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+
+  .search-box input {
+    width: 100%;
+  }
+}
